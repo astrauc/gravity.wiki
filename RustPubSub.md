@@ -1,4 +1,4 @@
-## Java Pub/Sub - Example 6 ##
+## Rust Pub/Sub - Example ??? ##
 
 This example is a reimplementation of example 2 in Rust.  
 
@@ -56,7 +56,7 @@ fn main () {
 The only big difference from C++ is how you create a gravity type, since there are no classes in Rust, only structs. The default constructor is called by <TYPE>::new() and ones that take a parameter are called by <TYPE>::from_<flavor>().
 
 
-### The Subscriber (JavaProtobufDataProductSubscriber) ###
+### The Subscriber (RustProtobufDataProductSubscriber) ###
 
 As in the C++ version, we first need to define a subscription handler class:
 Similar to how we define a subscription handler class in C++, we need to define a struct that impements GravitySubscriber methods.
