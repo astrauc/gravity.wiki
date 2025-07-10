@@ -37,7 +37,7 @@ fn main () {
         counter_data_product.set_data(&data);
         
         //Publish the data product
-        gn.publish(gdp);
+        gn.publish(&gdp);
 
         //Increment count
         count += 1;
@@ -63,7 +63,7 @@ Similar to how we define a subscription handler class in C++, we need to define 
 
 ```rust
 
-	struct MySubscriber {}
+    struct MySubscriber {}
 
     impl GravitySubscriber for MySubscriber {
         
@@ -102,3 +102,4 @@ It is still pretty similar to the C++ version, but with structs and impl instead
 
 Note that when calling subscribe, there is a borrow on the subscriber. This is so you pass by reference so if you want to have this subscriber unsubscribe or do something else the main function still has ownership of it.
 
+One other key difference is that it does not seem likely that there will be the option for the subscription_filled method to be able to modify its struct. The reference passed in will always be &self, and not &mut self. Due to this if there is any field that you want to keep track of in the subscriber struct you should use Rust's [cell](https://doc.rust-lang.org/std/cell/)
