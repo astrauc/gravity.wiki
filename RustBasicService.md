@@ -7,7 +7,7 @@ This example is a reimplementation of example 4 in Rust.  There's really not muc
 For the provider, we first set up the request listener:
 
 ```rust
-	struct MultiplicationServiceProvider {}
+struct MultiplicationServiceProvider {}
 
     impl GravityServiceProvider for MultiplicationServiceProvider {
 
@@ -57,8 +57,8 @@ Once that's done, we can register it:
 And for the requester, we setup the response listener:
 
 ```rust
-	//After multiplication is requested, this class may be called with the result.  
-	struct MultiplicationRequestor {}
+//After multiplication is requested, this class may be called with the result.  
+struct MultiplicationRequestor {}
 
     impl GravityRequestor for MultiplicationRequestor {
 
