@@ -104,27 +104,30 @@ And then we make the asynchronous request that uses the listener:
 
 And lastly, we make the synchronous request against the same service:
 
+```rust
 		/////////////////////////////////////////
 		//Set up the second multiplication request
-		GravityDataProduct multRequest2 = new GravityDataProduct("Multiplication");
-		Multiplication.MultiplicationOperandsPB.Builder params2 = Multiplication.MultiplicationOperandsPB.newBuilder();
-		params2.setMultiplicandA(5);
-		params2.setMultiplicandB(7);
-		multRequest2.setData(params2);
+		let mult_request_2 = GravityDataProduct::from_id("Mulitplication");
+		let mut params2 = MultiplicationOperandsPB::new()
+		params2.set_multiplicand_a(5);
+		params2.set_multiplicand_b(7);
+		mult_request_2.set_data(&params2);
 
 		//Make a Synchronous request for multiplication
-		GravityDataProduct multSync = gn.request("Multiplication", //Service Name
-								multRequest2, //Request
+		// Returns Option<GravityDataProduct>
+		let mult_sync = gn.request("Multiplication", //Service Name
+								mult_request_2, //Request
 								1000); //Timeout in milliseconds
 
-		if(multSync == null)
-		{
-			Log.critical("Request Returned NULL!");
+		match mult_sync {
+			None => Log::critical("Request Returned None"),
+			Some(data_product) => {
+				let mut result = MultiplicationResultPB::new();
+				data_product.populate_message(&mut result);
+
+				Log::message("5 x 7 = {}", result.result());
+			}
 		}
-		else
-		{
-			Multiplication.MultiplicationResultPB.Builder result = Multiplication.MultiplicationResultPB.newBuilder();
-			multSync.populateMessage(result);
+
 			
-			Log.message(String.format("5 x 7 = %d", result.getResult()));
-		}
+```
