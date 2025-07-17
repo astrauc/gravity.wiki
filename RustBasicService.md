@@ -7,11 +7,11 @@ This example is a reimplementation of example 4 in Rust.  There's really not muc
 For the provider, we first set up the request listener:
 
 ```rust
-struct MultiplicationServiceProvider {}
+	struct MultiplicationServiceProvider {}
 
     impl GravityServiceProvider for MultiplicationServiceProvider {
 
-        fn request(&self, service_id: String, data_product: &GravityDataProduct) -> GravityDataProduct {
+        fn request(&mut self, service_id: &str, data_product: &GravityDataProduct) -> GravityDataProduct {
             
             //Just to be safe. In theory this can never happen unless this class is registered with more than one serviceID types.
             if data_product.get_data_product_id() != String::from("Multiplication") {
@@ -57,12 +57,12 @@ Once that's done, we can register it:
 And for the requester, we setup the response listener:
 
 ```rust
-//After multiplication is requested, this class may be called with the result.  
-struct MultiplicationRequestor {}
+	//After multiplication is requested, this class may be called with the result.  
+	struct MultiplicationRequestor {}
 
     impl GravityRequestor for MultiplicationRequestor {
 
-        fn request_filled(&self, _service_id: String, request_id: String, response: &GravityDataProduct) {
+        fn request_filled(&mut self, _service_id: &str, request_id: &str, response: &GravityDataProduct) {
 
             //Parse the message into a protobuf
             let mut result_pb = MultiplicationResultPB::new();

@@ -67,7 +67,7 @@ Similar to how we define a subscription handler class in C++, we need to define 
 
     impl GravitySubscriber for MySubscriber {
         
-        fn subscription_filled(&self, data_products: &Vec<GravityDataProduct>) {
+        fn subscription_filled(&mut self, data_products: &Vec<GravityDataProduct>) {
             
             for data_product in data_products.iter() {
                 //Get the protobuf object from the message
