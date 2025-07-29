@@ -48,7 +48,7 @@ fn main () {
 }
 
 ```
-The only big difference from C++ is how you create a gravity type, since there are no classes in Rust, only structs. The default constructor is called by <TYPE>::new() and ones that take a parameter are called by <TYPE>::from_<flavor>().
+The only big difference from C++ is how you create a gravity type, since there are no classes in Rust, only structs. The default constructor is called by <TYPE>::new() and ones that take a parameter are called by <TYPE>::with_<something>().
 
 
 ### The Subscriber (RustProtobufDataProductSubscriber) ###
