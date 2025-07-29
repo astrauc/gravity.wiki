@@ -10,7 +10,7 @@ The Rust publisher looks somewhat similar to the C++ version:
 fn main () {
    
     let gn = GravityNode::new();
-    gn.init("RustProtobufExample");
+    gn.init("ProtobufGravityComponentID");
   
     gn.register_data_product(
         //identifies the data product to the service directory so others 
@@ -20,30 +20,25 @@ fn main () {
         //using the gravity data product between two processes on the same computer)
          GravityTransportType::TCP);    
 
-    //TODO: set this when you want the program to quit if you need to 
-    //clean up before exiting
     let mut quit = false; 
     let mut count = 1;
-    while !quit
-    {   
+    while !quit {   
         //create a data product to send across the network of type "BasicCounterDataProduct"
-        let counter_data_product = GravityDataProduct::from_id("BasicCounterDataProduct");
-
+        let counter_data_product = GravityDataProduct::with_id("BasicCounterDataProduct");
+   
         //Initialize our message
-        let mut data = BasicCounterDataProductPB::new();
-        data.set_count(count);
+        let mut counter_data_pb = BasicCounterDataProductPB::new();
+        counter_data_pb.set_count(count);
         
         //Put message into data product
-        counter_data_product.set_data(&data);
+        counter_data_product.set_data(&counter_data_pb);
         
         //Publish the data product
-        gn.publish(&gdp);
+        gn.publish(&counter_data_product);
 
         //Increment count
         count += 1;
-        if count > 50 {
-            count = 1;
-        }
+        if count > 50 { count = 1; }
 
         //Sleep for 1 second.
         std::thread::sleep(time::Duration::from_secs(1));
@@ -62,12 +57,11 @@ As in the C++ version, we first need to define a subscription handler class:
 Similar to how we define a subscription handler class in C++, we need to define a struct that impements GravitySubscriber methods.
 
 ```rust
-
     struct MySubscriber {}
 
     impl GravitySubscriber for MySubscriber {
         
-        fn subscription_filled(&mut self, data_products: &Vec<GravityDataProduct>) {
+        fn subscription_filled(&mut self, data_products: Vec<GravityDataProduct>) {
             
             for data_product in data_products.iter() {
                 //Get the protobuf object from the message
@@ -75,10 +69,7 @@ Similar to how we define a subscription handler class in C++, we need to define 
                 data_product.populate_message(&mut counter_data_pb)
 
                 //Process the message
-                warn!("Current Count: {}", counter_data_pb.count());
-            
-
-    
+                SpdLog::warn(format!("Current count: {}", counter_data_pb.count()));    
             }
         }
     }
@@ -97,6 +88,11 @@ And then to use the subscriber:
 
     //subscribe to the data product
     gn.subscribe("BasicCounterDataProduct", &subscriber);
+
+    //Wait for us to exit (Ctrl-C or be killed)
+    gn.wait_for_exit()
+
+    gn.unsubscribe("BasicCounterDataProduct", &subscriber);
 ```
 It is still pretty similar to the C++ version, but with structs and impl instead of classes and inheritance. The GravitySubscriber trait must be implemented for a struct when you pass it into the subscribe function.
 
