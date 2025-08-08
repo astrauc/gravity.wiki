@@ -93,57 +93,56 @@ impl GravityRequestor for MultiplicationRequestor {
 And then we make the asynchronous request that uses the listener:
 
 ```rust
-		/////////////////////////////
-		// Set up the first multiplication request
-		let requestor = gn.tokenize_requestor(MultiplicationRequestor {});
-		
-		let mult_request_1 = GravityDataProduct::from_id("Multiplication");
-		Multiplication.MultiplicationOperandsPB.Builder params1 = Multiplication.MultiplicationOperandsPB.newBuilder();
-		params1.setMultiplicandA(8);
-		params1.setMultiplicandB(2);
-		multRequest1.setData(params1);
-		
-		// Make an Asynchronous request for multiplication
-		do {
-			ret = gn.request("Multiplication", //Service Name
-					 multRequest1, //Request
-					 requestor, //Object containing callback that will get the result.
-					 "8 x 2"); //A string that identifies which request this is.
-			// Service may not be registered yet
-			if (ret != GravityReturnCode.SUCCESS)
-			{
-				Log.warning("Failed request to Multiplication, retrying...");
-				Thread.sleep(1000);
-			}
-		} while (ret != GravityReturnCode.SUCCESS);
+/////////////////////////////
+// Set up the first multiplication request
+let requestor = gn.tokenize_requestor(MultiplicationRequestor {});
+let mult_request1 = GravityDataProduct::with_id("Multiplication");
+let mut params1 = MultiplicationOperandsPB::new();
+params1.set_multiplicand_a(8);
+params1.set_multiplicand_b(2);
+mult_request1.set_data(&params1);
+
+
+// Make an asynchronous request 
+while gn.request_async_with_request_id(
+    "Multiplication",  // Service name
+    &mult_request1,    // Request
+    &requestor,        // token representing the object with the callback
+    "8 x 2"            // string identifying which request this is
+) != GravityReturnCode::SUCCESS {
+    SpdLog::warn("request to Multiplication servicec failed, retrying...");
+    std::thread::sleep(time::Duration::from_millis(1000));
+}
 ```
 
 And lastly, we make the synchronous request against the same service:
 
 ```rust
-		/////////////////////////////////////////
-		//Set up the second multiplication request
-		let mult_request_2 = GravityDataProduct::from_id("Mulitplication");
-		let mut params2 = MultiplicationOperandsPB::new()
-		params2.set_multiplicand_a(5);
-		params2.set_multiplicand_b(7);
-		mult_request_2.set_data(&params2);
+/////////////////////////////////////////
+// Set up the second multiplication request
+let mult_request2 = GravityDataProduct::with_id("Multiplication");
+let mut params2 = MultiplicationOperandsPB::new();
+params2.set_multiplicand_a(5);
+params2.set_multiplicand_b(7);
+mult_request2.set_data(&params2);
 
-		//Make a Synchronous request for multiplication
-		// Returns Option<GravityDataProduct>
-		let mult_sync = gn.request("Multiplication", //Service Name
-								mult_request_2, //Request
-								1000); //Timeout in milliseconds
+// Make a synchronous request for multiplication
+// Returns Option<GravityDataProduct>
+let mult_sync = gn.request_sync_with_timeout(
+    "Multiplication",   // Service name
+    &mult_request2,     // Request
+    1000);    			// Timeout in milliseconds
 
-		match mult_sync {
-			None => Log::critical("Request Returned None"),
-			Some(data_product) => {
-				let mut result = MultiplicationResultPB::new();
-				data_product.populate_message(&mut result);
+match mult_sync {
+    None => SpdLog::error("Request returned None"),
+    Some( gdp ) => {
+        let mut result = MultiplicationResultPB::new();
+        gdp.populate_message(&mut result);
+        SpdLog::warn(format!(
+            "Synchronous response received: 5 x 7 = {}", result.result()
+        ));
+    }
+}
 
-				Log::message("5 x 7 = {}", result.result());
-			}
-		}
 
-			
 ```
