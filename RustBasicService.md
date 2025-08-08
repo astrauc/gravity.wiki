@@ -7,48 +7,56 @@ This example is a reimplementation of example 4 in Rust.  There's really not muc
 For the provider, we first set up the request listener:
 
 ```rust
-	struct MultiplicationServiceProvider {}
+struct MultiplicationServiceProvider {}
 
-    impl GravityServiceProvider for MultiplicationServiceProvider {
-
-        fn request(&mut self, service_id: &str, data_product: &GravityDataProduct) -> GravityDataProduct {
-            
-            //Just to be safe. In theory this can never happen unless this class is registered with more than one serviceID types.
-            if data_product.get_data_product_id() != String::from("Multiplication") {
-                error!("Request is not for multiplication");
-            }
-
-            //Get the parameters for this request.
-            let mut params = MultiplicationOperands::new();
-            data_product.populate_message(&mut params);
-
-            warn!("Request recieved {} x {}", params.multiplicand_a(), params.multiplicand_b());
-
-            let result = params.multiplicand_a() * params.multiplicand_b();
-
-            let mut result_pb = MultiplicationResultPB::new();
-            result_pb.set_result(result);
-
-            let result_dp = GravityDataProduct::from_id("MultiplicationResult");
-            result_dp.set_data(&result_pb);
-            result_dp
+impl GravityServiceProvider for MultiplicationServiceProvider {
+    fn request(&mut self, _service_id: &str, data_product: &GravityDataProduct) -> GravityDataProduct {
+        
+		//Just to be safe. In theory this can never happen unless this class is registered with more than one serviceID types.
+        if data_product.data_product_id() != "Multiplication" {
+            SpdLog::error("Request is not for multiplication!");
+            return GravityDataProduct::with_id("BadRequest");
         }
-    }
+
+        // Get the params for this result
+        let mut params = MultiplicationOperandsPB::new();
+        data_product.populate_message(&mut params);
+
+        SpdLog::warn(format!(
+            "Request Received: {} x {}",
+            params.multiplicand_a(),
+            params.multiplicand_b()));
+
+        // Do the calculation
+        let result = params.multiplicand_a() * params.multiplicand_b();
+
+        // Return the results to the requestor
+        let mut result_pb = MultiplicationResultPB::new();
+        result_pb.set_result(result);
+
+        let result_gdp = GravityDataProduct::with_id("MultiplicationResult");
+        result_gdp.set_data(&result_pb);
+
+        result_gdp
+    }   
+}
+
 ```
 
 Once that's done, we can register it:
 
 ```rust
-		let msp = MultiplicationServiceProvider {};
-		gn.register_service(
-				//This identifies the Service to the service directory so that others can
-				// make a request to it.
-				"Multiplication",
-				//Assign a transport type to the socket (almost always tcp, unless you are only
-				//using the gravity data product between two processes on the same computer).
-				GravityTransportType.TCP,
-				//Give an instance of the multiplication service class to be called when a request is made for multiplication.
-				msp);
+let msp = MultiplicationServiceProvider {};
+gn.register_service(
+		//This identifies the Service to the service directory so that others can
+		// make a request to it.
+		"Multiplication",
+		//Assign a transport type to the socket (almost always tcp, unless you are only
+		//using the gravity data product between two processes on the same computer).
+		GravityTransportType.TCP,
+		//Give an instance of the multiplication service trait to be called when a request is made for multiplication.
+		// Note that this is not a token, but you are directly giving the GravityNode ownership of the GravityServiceProvider
+		msp);
 
 ```
 
@@ -57,21 +65,29 @@ Once that's done, we can register it:
 And for the requester, we setup the response listener:
 
 ```rust
-	//After multiplication is requested, this class may be called with the result.  
-	struct MultiplicationRequestor {}
+struct MultiplicationRequestor {}
 
-    impl GravityRequestor for MultiplicationRequestor {
+//After multiplication is requested, this trait object may be called with the result.
+impl GravityRequestor for MultiplicationRequestor {
+    fn request_filled(&mut self, _service_id: &str, request_id: &str, response: &GravityDataProduct) {
+        // Parse the message into a protobuf
+        let mut result = MultiplicationResultPB::new();
+        response.populate_message(&mut result);
 
-        fn request_filled(&mut self, _service_id: &str, request_id: &str, response: &GravityDataProduct) {
-
-            //Parse the message into a protobuf
-            let mut result_pb = MultiplicationResultPB::new();
-            response.populate_message(&mut result_pb);
-
-            GravityLogger::warn(format!("Async response recieved: {}: {}", request_id, result_pb.result()));
-    
-        }
+        // Write the answer
+        SpdLog::warn(format!(
+            "Asynchronous response received: {} = {}", request_id, result.result()
+        ));
+        
+        let mut data = GOT_ASYNC.lock().expect("Something already has this");
+        *data = true;
     }
+
+    fn request_timeout(&mut self, _: &str, _: &str) {
+        
+    }
+}
+
 ```
 	
 And then we make the asynchronous request that uses the listener:
@@ -79,7 +95,7 @@ And then we make the asynchronous request that uses the listener:
 ```rust
 		/////////////////////////////
 		// Set up the first multiplication request
-		MultiplicationRequestor requestor = MultiplicationRequestor {};
+		let requestor = gn.tokenize_requestor(MultiplicationRequestor {});
 		
 		let mult_request_1 = GravityDataProduct::from_id("Multiplication");
 		Multiplication.MultiplicationOperandsPB.Builder params1 = Multiplication.MultiplicationOperandsPB.newBuilder();
