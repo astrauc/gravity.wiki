@@ -1,4 +1,4 @@
-## Using Services in Rust - Example ??? ##
+## Using Services in Rust - Example 15 ##
 
 This example is a reimplementation of example 4 in Rust.  There's really not much to say here, as in the previous example the code is very similar to the code in the C++ version.
 
