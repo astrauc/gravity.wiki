@@ -18,7 +18,7 @@ When a service provider registers with its GravityNode, it must provide a refere
 	{
 		//Just to be safe.  In theory this can never happen unless this class is registered with more than one serviceID types.  
 		if(dataProduct.getDataProductID() != "Multiplication") {
-			Log::critical("Request is not for multiplication!");
+			spdlog::critical("Request is not for multiplication!");
 			return shared_ptr<GravityDataProduct>(new GravityDataProduct("BadRequest"));
 		}
 	
@@ -26,7 +26,7 @@ When a service provider registers with its GravityNode, it must provide a refere
 		MultiplicationOperandsPB params;
 		dataProduct.populateMessage(params);
 	
-		Log::message("Request received: %d x %d", params.multiplicand_a(), params.multiplicand_b());
+		spdlog::info("Request received: %d x %d", params.multiplicand_a(), params.multiplicand_b());
 		
 		//Do the calculation
 		int result = params.multiplicand_a() * params.multiplicand_b();
@@ -78,7 +78,7 @@ There are two ways to make a service request via Gravity: asynchronously and syn
 		response.populateMessage(result);
 		
 		//Write the answer
-		Log::message("Asynchronous response received: %s = %d", requestID.c_str(), result.result());
+		spdlog::info("Asynchronous response received: %s = %d", requestID.c_str(), result.result());
 		
 		gotAsyncMessage = true;
 	}
@@ -109,7 +109,7 @@ Now that we have the response handler ready, we can make the request:
             // Service may not be registered yet
             if (ret != GravityReturnCodes::SUCCESS)
             {
-                Log::warning("request to Multiplication service failed, retrying...");
+                spdlog::warn("request to Multiplication service failed, retrying...");
                 gravity::sleep(1000);
             }
 	}

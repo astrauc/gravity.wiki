@@ -51,12 +51,12 @@ After initializing the GravityNode and determining the frequency that heartbeats
 	
 	void MiscHBListener::MissedHeartbeat(std::string dataProductID, int microsecond_to_last_heartbeat, std::string status)
 	{
-		Log::warning("Missed Heartbeat.  Last heartbeat %d microseconds ago.  ", microsecond_to_last_heartbeat);
+		spdlog::warn("Missed Heartbeat.  Last heartbeat %d microseconds ago.  ", microsecond_to_last_heartbeat);
 	}
 	
 	void MiscHBListener::ReceivedHeartbeat(std::string dataProductID, std::string status)
 	{
-		Log::warning("Received Heartbeat.");
+		spdlog::warn("Received Heartbeat.");
 	}
 ```
 
@@ -133,7 +133,7 @@ Subscribing to data also looks pretty much the same.  First we define a listener
 			message[size] = 0; // null terminate
 	
 			//Output the message
-			Log::warning("Got message: %s", message);
+			spdlog::warn("Got message: %s", message);
 			//Don't forget to free the memory we allocated.
 			delete message;
 		}

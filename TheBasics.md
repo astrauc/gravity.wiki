@@ -16,7 +16,7 @@ First you have the initialization code:
 	GravityReturnCode ret = gn.init("SimpleGravityComponentID");
 	if (ret != GravityReturnCodes::SUCCESS)
 	{
-		Log::fatal("Could not initialize GravityNode, return code was %d", ret);
+		spdlog::error("Could not initialize GravityNode, return code was %d", ret);
 		exit(1);
 	}
 ```
@@ -37,7 +37,7 @@ Next we can register a data product description to allow us to publish data:
 							GravityTransportTypes::TCP);
 	if (ret != GravityReturnCodes::SUCCESS)
 	{
-		Log::fatal("Could not register data product with id %s, return code was %d", dataProductID.c_str(), ret);
+		spdlog::error("Could not register data product with id %s, return code was %d", dataProductID.c_str(), ret);
 		exit(1);
 	}	
 ```
@@ -62,7 +62,7 @@ Now that we're registered, we can start publishing data:
 		ret = gn.publish(helloWorldDataProduct);
 		if (ret != GravityReturnCodes::SUCCESS)
 		{
-			Log::critical("Could not publish data product with id %s, return code was %d", dataProductID.c_str(), ret);
+			spdlog::critical("Could not publish data product with id %s, return code was %d", dataProductID.c_str(), ret);
 		}
 
 		//Sleep for 1 second.  
@@ -95,7 +95,7 @@ We just need to have a class that extends the GravitySubscriber class, and overr
 	GravityReturnCode ret = gn.init("SimpleGravityComponentID2");
 	if (ret != GravityReturnCodes::SUCCESS)
 	{
-		Log::fatal("Could not initialize GravityNode, return code is %d", ret);
+		spdlog::error("Could not initialize GravityNode, return code is %d", ret);
 		exit(1);
 	}
 ```
@@ -113,7 +113,7 @@ Now we can set up our subscription:
 	ret = gn.subscribe(dataProductID, hwSubscriber);
 	if (ret != GravityReturnCodes::SUCCESS)
 	{
-		Log::critical("Could not subscribe to data product with id %s, return code was %d", dataProductID.c_str(), ret);
+		spdlog::critical("Could not subscribe to data product with id %s, return code was %d", dataProductID.c_str(), ret);
 		exit(1);
 	}
 ```
@@ -148,7 +148,7 @@ Lastly, we need to define the subscriptionFilled method:
 			message[size] = 0; // null terminate
 	
 			//Output the message
-			Log::warning("Got message: %s", message);
+			spdlog::warn("Got message: %s", message);
 			//Don't forget to free the memory we allocated.
 			delete message;
 		}

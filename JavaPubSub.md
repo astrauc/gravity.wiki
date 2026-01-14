@@ -64,10 +64,10 @@ As in the C++ version, we first need to define a subscription handler class:
 				//Get the protobuf object from the message
 				BasicCounterDataProduct.BasicCounterDataProductPB.Builder counterDataPB = BasicCounterDataProduct.BasicCounterDataProductPB.newBuilder();
 				if(!dataProduct.populateMessage(counterDataPB))
-					Log.warning("Error Parsing Message");
+					SpdLog.warn("Error Parsing Message");
 	
 				//Process the message
-				Log.warning(String.format("Current Count: %d", counterDataPB.getCount()));
+				SpdLog.warn(String.format("Current Count: %d", counterDataPB.getCount()));
 			}
 		}
 	}

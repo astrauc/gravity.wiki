@@ -52,7 +52,7 @@ In the subscriber, we also see that there are very few changes.  The only differ
 			(*i)->populateMessage(counterDataPB);
 	
 			//Process the message
-			Log::warning("Current Count: %d", counterDataPB.count());
+			spdlog::warn("Current Count: %d", counterDataPB.count());
 		}
 	}
 ```

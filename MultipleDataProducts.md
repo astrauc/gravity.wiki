@@ -71,7 +71,7 @@ Here we can see that we're using the same subscriber class to handle multiple su
 			//Process the message
 			countTotals = countTotals + counterDataPB.count();
 	
-			Log::warning("Subscriber 1: Sum of All Counts Received: %d", countTotals);
+			SpdLog::warn("Subscriber 1: Sum of All Counts Received: %d", countTotals);
 		}
 	}
 	
@@ -87,7 +87,7 @@ Here we can see that we're using the same subscriber class to handle multiple su
 			message[size] = 0; //Add NULL terminator
 	
 			//Output the message
-			Log::warning("Subscriber 2: Got message: %s", message);
+			SpdLog::warn("Subscriber 2: Got message: %s", message);
 			//Don't forget to free the memory we allocated.
 			delete message;
 		}
@@ -99,14 +99,14 @@ Here we can see that we're using the same subscriber class to handle multiple su
 				i != dataProducts.end(); i++)
 		{
 			//Process Message
-			Log::warning("Subscriber 3: Got a %s data product", (*i)->getDataProductID().c_str());
+			SpdLog::warn("Subscriber 3: Got a %s data product", (*i)->getDataProductID().c_str());
 	
 			//Take different actions based on the message type.
 			if((*i)->getDataProductID() == "BasicCounterDataProduct")
 			{
 				BasicCounterDataProductPB counterDataPB;
 				(*i)->populateMessage(counterDataPB);
-				Log::warning("Subscriber 3: Current Count: %d", counterDataPB.count());
+				SpdLog::warn("Subscriber 3: Current Count: %d", counterDataPB.count());
 			}
 		}
 	}

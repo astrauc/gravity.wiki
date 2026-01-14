@@ -18,7 +18,7 @@ For the provider, we first set up the request listener:
 		{
 			//Just to be safe.  In theory this can never happen unless this class is registered with more than one serviceID types.
 			if(!dataProduct.getDataProductID().equals("Multiplication")) {
-				Log.critical(String.format("Request is not for %s, not Multiplication!", dataProduct.getDataProductID()));
+				SpdLog.critical(String.format("Request is not for %s, not Multiplication!", dataProduct.getDataProductID()));
 				return new GravityDataProduct("BadRequest");
 			}
 	
@@ -26,7 +26,7 @@ For the provider, we first set up the request listener:
 			Multiplication.MultiplicationOperandsPB.Builder params = Multiplication.MultiplicationOperandsPB.newBuilder();
 			dataProduct.populateMessage(params);
 	
-			Log.warning(String.format("%d x %d", params.getMultiplicandA(), params.getMultiplicandB()));
+			SpdLog.warn(String.format("%d x %d", params.getMultiplicandA(), params.getMultiplicandB()));
 	
 			//Do the calculation
 			int result = params.getMultiplicandA() * params.getMultiplicandB();
@@ -74,7 +74,7 @@ And for the requester, we setup the response listener:
 			response.populateMessage(result);
 			
 			//Write the answer
-			Log.message(String.format("%s: %d", requestID, result.getResult()));
+			SpdLog.warn(String.format("%s: %d", requestID, result.getResult()));
 			
 			gotAsyncMessage = true;
 		}
@@ -106,7 +106,7 @@ And then we make the asynchronous request that uses the listener:
 			// Service may not be registered yet
 			if (ret != GravityReturnCode.SUCCESS)
 			{
-				Log.warning("Failed request to Multiplication, retrying...");
+				SpdLog.warn("Failed request to Multiplication, retrying...");
 				Thread.sleep(1000);
 			}
 		} while (ret != GravityReturnCode.SUCCESS);
@@ -130,13 +130,13 @@ And lastly, we make the synchronous request against the same service:
 
 		if(multSync == null)
 		{
-			Log.critical("Request Returned NULL!");
+			SpdLog.critical("Request Returned NULL!");
 		}
 		else
 		{
 			Multiplication.MultiplicationResultPB.Builder result = Multiplication.MultiplicationResultPB.newBuilder();
 			multSync.populateMessage(result);
 			
-			Log.message(String.format("5 x 7 = %d", result.getResult()));
+			SpdLog.warn(String.format("5 x 7 = %d", result.getResult()));
 		}
 ```
