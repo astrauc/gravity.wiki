@@ -1,4 +1,4 @@
-## Using Protobufs - Example 2##
+## Using Protobufs - Example 2 ##
 
 The second example is very similar to the first, with the only real difference being that we're using a Protobuf to hold the data that we're transmitting.  
 
