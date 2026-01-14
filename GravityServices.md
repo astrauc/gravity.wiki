@@ -4,7 +4,7 @@ The previous three examples all dealt with publishing and subscribing to data pr
 
 ### The Service Provider (BasicServiceProvider) ###
 
-When a service provider registers with its GravityNode, it must provide a reference to an object that can handle service requests.  To set this, you create a class the extends GravityServiceProvider, and implement its request method:
+When a service provider registers with its `GravityNode`, it must provide a reference to an object that can handle service requests.  To set this, you create a class the extends `GravityServiceProvider`, and implement its request method:
 
 ```cpp
 	class MultiplicationServiceProvider : public GravityServiceProvider
@@ -42,7 +42,7 @@ When a service provider registers with its GravityNode, it must provide a refere
 	}
 ```
 
-Similar to the subscriptionFilled method for a data subscriber, the request method provides a reference to a single GravityDataProduct that contains the information necessary to carry out the request.  In the example code, the service provider retrieves the MultiplicationOperandsPB from the request GravityDataProduct, and uses the information provided there to create the response.  It then bundles this up into a new MultiplicationResultPB protobuf object, wraps that in a new GravityDataProduct and returns it.  The Gravity framework then sends this response back to the requester.
+Similar to the `subscriptionFilled` method for a data subscriber, the request method provides a reference to a single `GravityDataProduct` that contains the information necessary to carry out the request.  In the example code, the service provider retrieves the `MultiplicationOperandsPB` from the request `GravityDataProduct`, and uses the information provided there to create the response.  It then bundles this up into a new `MultiplicationResultPB` protobuf object, wraps that in a new `GravityDataProduct` and returns it.  The Gravity framework then sends this response back to the requester.
 
 Once the implementation for the service provider class is ready, it just needs to be registered:
 
@@ -84,7 +84,7 @@ There are two ways to make a service request via Gravity: asynchronously and syn
 	}
 ```
 
-In addition to the GravityDataProduct containing the response, requestFilled also provides the service and request id's.  The service id is simply the string used when making the request that identifies the service the request is made against.  Because the service provider may set the data product id on this GravityDataProduct to something unexpected, having the service id ensures that you can determine which type of request this call is in response to.  The request id is an arbitrary (and optional) string provided when the request is made to help client code tie a response to a particular request.  If you choose not to set it the request id in the request call, then it will be an empty string here.  
+In addition to the `GravityDataProduct` containing the response, requestFilled also provides the service and request id's.  The service id is simply the string used when making the request that identifies the service the request is made against.  Because the service provider may set the data product id on this `GravityDataProduct` to something unexpected, having the service id ensures that you can determine which type of request this call is in response to.  The request id is an arbitrary (and optional) string provided when the request is made to help client code tie a response to a particular request.  If you choose not to set it the request id in the request call, then it will be an empty string here.  
 
 Now that we have the response handler ready, we can make the request:
 
@@ -116,9 +116,9 @@ Now that we have the response handler ready, we can make the request:
     while (ret != GravityReturnCodes::SUCCESS);
 ```
 
-When requestFilled is called, the request id will be set to "8 x 2".  
+When `requestFilled` is called, the request id will be set to "8 x 2".  
 
-The other type of request is synchronous.  These calls don't need a response handler since the GravityDataProduct response is returned directly from the request call.  Of course, these calls need to be made with care since there may be no response, or it may be a long time until the response is sent back.
+The other type of request is synchronous.  These calls don't need a response handler since the `GravityDataProduct `response is returned directly from the request call.  Of course, these calls need to be made with care since there may be no response, or it may be a long time until the response is sent back.
 
 ```cpp
 	//Set up the second multiplication request

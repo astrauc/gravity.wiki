@@ -4,7 +4,7 @@ This example highlights a few other features available in Gravity.  One is suppo
 
 ### Retrieving Configuration Values ###
 
-We'll go into more detail on using .ini files a little later, but here's a quick primer for now.  GravityNode provides a few methods for retrieving configuration values of different types.  In MiscComponent2 we have:
+We'll go into more detail on using .ini files a little later, but here's a quick primer for now.  `GravityNode` provides a few methods for retrieving configuration values of different types.  In `MiscComponent2` we have:
 
 ```cpp
 	//Get a parameter from either the Gravity.ini config file, the MiscGravityComponentID.ini config file, or the config service.  
@@ -25,7 +25,7 @@ This setup supports central control of all parameters, but allows for local over
 
 ### Working with Heartbeats ###
 
-Initiating the heartbeat mechanism (MiscComponent1) is fairly trivial:
+Initiating the heartbeat mechanism (`MiscComponent1`) is fairly trivial:
 
 ```cpp
 	GravityNode gn;
@@ -39,7 +39,7 @@ Initiating the heartbeat mechanism (MiscComponent1) is fairly trivial:
 	gn.startHeartbeat(interval);
 ```
 
-After initializing the GravityNode and determining the frequency that heartbeats should be sent, we just tell the GravityNode to start the heartbeats.  Now anyone can listen for these as long as they know the ID of this component ("MiscGravityComponentID1" which is set in the call to init).  First we need to define the GravityHeartbeatListener class:
+After initializing the `GravityNode` and determining the frequency that heartbeats should be sent, we just tell the `GravityNode` to start the heartbeats.  Now anyone can listen for these as long as they know the ID of this component ("MiscGravityComponentID1" which is set in the call to init).  First we need to define the `GravityHeartbeatListener` class:
 
 ```cpp
 	class MiscHBListener : public GravityHeartbeatListener
@@ -76,7 +76,7 @@ Then we can register our listener:
 		gn.registerHeartbeatListener("MiscGravityComponentID1", interval, hbl);
 ```
 
-We just need to know the name of the component we want to monitor ("MiscGravityComponentID1") and the expected interval of the heartbeats.  If we stop receiving the heartbeats, then our GravityHeartbeatListener::!MissedHeartbeat will be called. When a heartbeat is received, then our GravityHeartbeatListener::!ReceivedHeartbeat will be called.
+We just need to know the name of the component we want to monitor ("MiscGravityComponentID1") and the expected interval of the heartbeats.  If we stop receiving the heartbeats, then our `GravityHeartbeatListener::MissedHeartbeat` will be called. When a heartbeat is received, then our `GravityHeartbeatListener::ReceivedHeartbeat` will be called.
 
 ### Using the IPC Transport ###
 
@@ -109,7 +109,7 @@ We register and publish the data in MiscComponent1:
 		}
 ```
 
-The only difference here is the "icp" string we pass to registerDataProduct - the code looks exactly the same as it did in earlier examples.  
+The only difference here is the "icp" string we pass to `registerDataProduct` - the code looks exactly the same as it did in earlier examples.  
 
 Subscribing to data also looks pretty much the same.  First we define a listener:
 

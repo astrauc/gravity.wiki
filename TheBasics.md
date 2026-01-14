@@ -42,7 +42,7 @@ Next we can register a data product description to allow us to publish data:
 	}	
 ```
 
-The comments describe the arguments used here.  The purpose of this call is to register a data product with the `ServiceDirectory`.  Once this is done, a subscriber will be able to look up this data by using the data product id ("!HelloWorldDataProduct").  Note that none of the data published by this component will ever be sent to the `ServiceDirectory` - that just acts as a lookup mechanism that allows components to find each other.  Once a component finds the source of the data it is interested in, it connects directly to that component (using the transport specified in the `registerDataProduct` call).
+The comments describe the arguments used here.  The purpose of this call is to register a data product with the ServiceDirectory.  Once this is done, a subscriber will be able to look up this data by using the data product id ("!HelloWorldDataProduct").  Note that none of the data published by this component will ever be sent to the ServiceDirectory - that just acts as a lookup mechanism that allows components to find each other.  Once a component finds the source of the data it is interested in, it connects directly to that component (using the transport specified in the `registerDataProduct` call).
 
 Now that we're registered, we can start publishing data:
 
@@ -103,7 +103,7 @@ We just need to have a class that extends the `GravitySubscriber` class, and ove
 For the most part, the initialization here is identical to that of the publisher, but it is a bit different.  This component uses a different id string when it calls `GravityNode::init`.  The component id is used in a few ways:
 * The Gravity code will look for a configuration (.ini) file using this name (i.e. SimpleGravityComponentID2.ini) if it cannot find a file named `Gravity.ini.`  
 * If file logging is enabled (it is by default), the logs will be written to a file named <component id>.log.
-* If the `ConfigServer` is used, the configuration for this component will be found by using its component id.
+* If the ConfigServer is used, the configuration for this component will be found by using its component id.
 
 Now we can set up our subscription:
 
