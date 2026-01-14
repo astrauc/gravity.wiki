@@ -19,7 +19,7 @@ In this case, the data is only sent across the network once.  NodeB and NodeC su
 
 The Gravity Relay component was built so that there is very little work required to include it in your GDP data flow.  If you look at the code in the Relay example, you'll see that the code is basically identical to the code in example 2 [Protobuf Data Products](UsingProtobufs).  The only difference is a couple of strings, and the use of GravityDataProduct::isRelayedDataproduct() in the subscriber for the Relay example.  The real difference in this example is in the Gravity.ini file:
 
-```
+```ini
 [general]
 ServiceDirectoryURL="tcp://localhost:5555"
 NoConfigServer=true

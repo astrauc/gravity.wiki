@@ -7,6 +7,7 @@ This example focuses on how to configure Gravity nodes using an .ini file.
 
 When a Gravity node starts, it will look in the current working directory for an .ini file with the same name as the given ComponentID, e.g. if the component is named ConfigFileExample, then it will look for ConfigFileExample.ini.  If that isn't found it will look for a file named Gravity.ini in the same location.  In this example we'll use this Gravity.ini file:
 
+```ini
 	#
 	# This section is common to all components
 	#
@@ -45,7 +46,7 @@ When a Gravity node starts, it will look in the current working directory for an
     #config_server_value = 1
     # This value will override the value retrieved from the ConfigServer
     config_server_overridden_value = 5
-
+```
 
 
 We can see that this file has two sections (denoted by a name between [ ] brackets): general and ConfigFileExample.  The general section is applicable to any component that uses this .ini file.  This is a convenient location to set some common parameters, like log level and the ServiceDirectory URL.
@@ -58,10 +59,12 @@ Gravity also provides support for remote configuration via the ConfigServer.  Th
 
 All remote configuration values provided by the ConfigServer are maintained in a file called config_file.ini collocated with the ConfigServer (note that, because the ConfigServer is a normal Gravity component, _its_ configuration values (ServiceDriectoryURL, logging, etc.) are stored in a Gravity.ini file as above).  A config_file.ini has sections for components of interest, just like Gravity.ini.  It can also have a general section as in the Gravity.ini file.  All values provided by the ConfigServer have lower precedence than local config values.  In this example we'll use this config_file.ini file:
 
+```ini
 	[ConfigFileExample]
 
 	config_server_value = 1
 	config_server_overridden_value = 2
+```
 
 Now we can look at how to retrieve all these values in our code.
 
@@ -69,6 +72,7 @@ Now we can look at how to retrieve all these values in our code.
 
 Here we have a very simple component that reads and prints several configured values:
 
+```cpp
 	//Initialize gravity, giving this node a componentID.
 	GravityReturnCode ret = gn.init("ConfigFileExample");
 	if (ret != GravityReturnCodes::SUCCESS)
@@ -92,6 +96,7 @@ Here we have a very simple component that reads and prints several configured va
     Log::message("config_server_value = %d\n", gn.getIntParam( "CONFIG_server_value", 0 ));
     Log::message("config_server_overridden_value = %d\n", gn.getIntParam( "CONFIG_server_overridden_value", 0 ));
 	return 0;
+```
 
 The first thing to note here is that the GravityNode must be initialized before you can begin reading the configuration values.  This is how it knows which file and component section(s) to load.
 

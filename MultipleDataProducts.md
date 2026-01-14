@@ -6,6 +6,7 @@ This example doesn't really break any new ground, but it does demonstrate a coup
 
 Instead of a single subscription handle, we'll set up a few:
 
+```cpp
 	//Declare a class for receiving Published messages.  
 	class SimpleGravitySubscriber : public GravitySubscriber
 	{
@@ -35,10 +36,11 @@ Instead of a single subscription handle, we'll set up a few:
 	public:
 		virtual void subscriptionFilled(const std::vector< shared_ptr<GravityDataProduct> >& dataProducts);
 	};
-
+```
 
 There's not really much different going on here other than the fact that we have multiple subscriber classes.  Now we can create instances of these classes to handle our subscriptions:
 
+```cpp
 	//Declare an object of type SimpleGravityCounterSubscriber (this also initilizes the total count to 0).  
 	SimpleGravityCounterSubscriber counterSubscriber;
 	//Subscribe a SimpleGravityCounterSubscriber to the counter data product.  
@@ -52,10 +54,11 @@ There's not really much different going on here other than the fact that we have
 	SimpleGravitySubscriber	allSubscriber;
 	gn.subscribe("BasicCounterDataProduct", allSubscriber);
 	gn.subscribe("HelloWorldDataProduct", allSubscriber);
-
+```
 
 Here we can see that we're using the same subscriber class to handle multiple subscriptions, and that we subscribe multiple times to the same data product with different subscription handlers.  Now to define the handlers:
 
+```cpp
 	void SimpleGravityCounterSubscriber::subscriptionFilled(const std::vector< shared_ptr<GravityDataProduct> >& dataProducts)
 	{
 		for(std::vector< shared_ptr<GravityDataProduct> >::const_iterator i = dataProducts.begin();
@@ -107,7 +110,7 @@ Here we can see that we're using the same subscriber class to handle multiple su
 			}
 		}
 	}
-
+```
 
 The first two handlers are pretty much cut and paste from the previous examples.  The last one, which is used to subscribe to multiple data products, has to check which kind of data product it's currently working with.  It does this by checking the data product id since that's all it knows at this point.  Once it knows what type of data it has received, it can instantiate the right kind of protobuf object, and populate it with the contents of the message.
 

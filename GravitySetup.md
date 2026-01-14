@@ -75,7 +75,7 @@ You must also download and build the following:
     CPPFLAGS=-std=c++11
     GUAVAJAR_DIR=[HOME]/gravity/src/api/MATLAB/guava-13.0.1.jar
 
-    > NOTE: If building against Python3, additional arguments to the configure script are required - you must explicitly reference the Python3 build environment using the PYTHON, PYTHON_CONFIG and PYTHON_INCLUDE parameters.  
+    > [!NOTE] If building against Python3, additional arguments to the configure script are required - you must explicitly reference the Python3 build environment using the PYTHON, PYTHON_CONFIG and PYTHON_INCLUDE parameters.  
     > 
     > For example, you would add these parameters to the configure command above (updated to your machine's Python3 paths): <BR>
     > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PYTHON=python3 PYTHON_CONFIG=/usr/local/lib/python3.8/dist-packages/config.py PYTHON_INCLUDE=-I/usr/include/python3.8
@@ -179,7 +179,7 @@ The tools below are required to build the 64 bit Gravity libraries.
 #### Note on using Python 3.8+ on Windows with Gravity ####
 
 An additional layer of security was added in Python 3.8 that changes the way library dependencies are managed on Windows (more info here: https://docs.python.org/3.8/whatsnew/3.8.html#bpo-36085-whatsnew).  Basically instead of updating the PATH env variable, you need to use os.add_dll_directory to add the needed paths, e.g.:
-```
+```python
 os.add_dll_directory("C:\\GravityV2\\Test\\Installs\\bin")
 os.add_dll_directory("C:\\GravityV2\\Test\\Installs\\deps\\libzmq\\bin")
 os.add_dll_directory("C:\\GravityV2\\Test\\Installs\\deps\\pthreads-w32\\bin")

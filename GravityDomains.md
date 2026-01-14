@@ -4,6 +4,7 @@ In all of the previous examples we've started and accessed the ServiceDirectory 
 
 ### Gravity.ini Domain Configuration ###
 
+```ini
 	[general]
 	Domain="Example9"
 	NoConfigServer=true
@@ -14,6 +15,7 @@ In all of the previous examples we've started and accessed the ServiceDirectory 
 	ServiceDirectoryURL="tcp://localhost:5555"
 	BroadcastEnabled=true
 	ConsoleLogLevel=warn
+```
 
 In this example both the ServiceDirectory and the components (ProtobufDataProductPublisher and ProtobufDataProductSubscriber) read their configuration from this Gravity.ini file.  Because they don't have their own sections, the two components use the values in the general section.  The new parameter in this section, Domain, tells the components the name of the ServiceDirectory domain that they'll be using.  Because the Domain value isn't overridden in the ServiceDirectory section, this also tells the ServiceDirectory the name of the domain name that it will use to advertise itself.  You can use multiple domains on the same network as long as their names are unique.
 
@@ -23,6 +25,7 @@ In the ServiceDirectory section, we still need to set the URL that will ultimate
 
 There is very little code that needs to change here.  We're basically using the same code from example 2, except that the initialization code was updated:
 
+```cpp
 	// It's possible that the GravityNode fails to initialize when using Domains because
 	// it hasn't heard from the ServiceDirectory.  Looping as we've done here ensures that
 	// the component has connected to the ServiceDirectory before it continues to other tasks.
@@ -32,6 +35,7 @@ There is very little code that needs to change here.  We're basically using the 
 	    gravity::sleep(1000);
 	    grc = gn.init("ProtobufGravityComponentID");
 	}
+```
 
 In previous examples we haven't checked the return value of GravityNode::init, but real applications should use the above paradigm instead.  Because the component needs to locate the ServiceDirectory dynamically, it's possible that they won't find it on the first try.  This code ensures that you've established a connection to the ServiceDirectory before moving on to other tasks (e.g. registering and subscribing).  
 
@@ -41,6 +45,7 @@ The main point of this example is to demonstrate the ways in which you can recov
 
 Below is the output from running this script.  In this case, the run was killed a few seconds after the components reconnected.  
 
+```log
 	[03/18/16 11:39:32.915095 ProtobufGravityComponentID-WARNING] Unable to connect to ServiceDirectory, will try again in 1 second...
 	[03/18/16 11:39:33.898637 ProtobufGravityComponentID-DEBUG] Domain listener found update to our domain, orig SD start time = 0, new SD start time = 1458315573, SD url is now tcp://127.0.0.1:5555
 	[03/18/16 11:39:33.916643 SimpleGravityComponentID2-DEBUG] Domain listener found update to our domain, orig SD start time = 0, new SD start time = 1458315573, SD url is now tcp://127.0.0.1:5555
@@ -75,3 +80,4 @@ Below is the output from running this script.  In this case, the run was killed 
 	[03/18/16 11:40:04.947875 SimpleGravityComponentID2-WARNING] Current Count: 3
 	[03/18/16 11:40:05.948182 SimpleGravityComponentID2-WARNING] Current Count: 4
 	[03/18/16 11:40:06.949531 SimpleGravityComponentID2-WARNING] Current Count: 5
+```

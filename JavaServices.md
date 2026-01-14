@@ -6,6 +6,7 @@ This example is a reimplementation of example 4 in Java.  There's really not muc
 
 For the provider, we first set up the request listener:
 
+```java
 	class MultiplicationServiceProvider implements GravityServiceProvider
 	{
 		public  MultiplicationServiceProvider()
@@ -40,10 +41,11 @@ For the provider, we first set up the request listener:
 			return resultDP;
 		}
 	}
-
+```
 
 Once that's done, we can register it:
 
+```java
 		MultiplicationServiceProvider msp = new MultiplicationServiceProvider();
 		gn.registerService(
 				//This identifies the Service to the service directory so that others can
@@ -54,13 +56,14 @@ Once that's done, we can register it:
 				GravityTransportType.TCP,
 				//Give an instance of the multiplication service class to be called when a request is made for multiplication.
 				msp);
-
+```
 
 
 ### The Requester (BasicServiceRequestor) ###
 
 And for the requester, we setup the response listener:
 
+```java
 	//After multiplication is requested, this class may be called with the result.  
 	class MultiplicationRequestor implements GravityRequestor
 	{
@@ -79,10 +82,11 @@ And for the requester, we setup the response listener:
 		boolean gotAsyncMessage = false;
 		public boolean gotMessage() { return gotAsyncMessage; }
 	}
-
+```
 	
 And then we make the asynchronous request that uses the listener:
 
+```java
 		/////////////////////////////
 		// Set up the first multiplication request
 		MultiplicationRequestor requestor = new MultiplicationRequestor();
@@ -106,10 +110,11 @@ And then we make the asynchronous request that uses the listener:
 				Thread.sleep(1000);
 			}
 		} while (ret != GravityReturnCode.SUCCESS);
-
+```
 
 And lastly, we make the synchronous request against the same service:
 
+```java
 		/////////////////////////////////////////
 		//Set up the second multiplication request
 		GravityDataProduct multRequest2 = new GravityDataProduct("Multiplication");
@@ -134,3 +139,4 @@ And lastly, we make the synchronous request against the same service:
 			
 			Log.message(String.format("5 x 7 = %d", result.getResult()));
 		}
+```

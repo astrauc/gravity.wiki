@@ -6,13 +6,14 @@ This example highlights a few other features available in Gravity.  One is suppo
 
 We'll go into more detail on using .ini files a little later, but here's a quick primer for now.  GravityNode provides a few methods for retrieving configuration values of different types.  In MiscComponent2 we have:
 
+```cpp
 	//Get a parameter from either the Gravity.ini config file, the MiscGravityComponentID.ini config file, or the config service.  
 	int interval = gn.getIntParam("HeartbeatInterval", //Param Name
 					500000); //Default value.  
 	
 	//Get another parameter from gravity.  
 	bool listen_for_heartbeat = gn.getBoolParam("HeartbeatListener", true);
-
+```
 
 All the configuration retrieval methods have this same argument structure, i.e. a string that identities the name of the parameter, and an optional default parameter.  If the parameter isn't found, then the default value is returned.  The order of priority of lookups (i.e. values from a higher priority source overwrite values from a lower priority source) are:
 * <component name>.ini (in this case "MiscGravityComponentID.ini") has highest priority
@@ -26,6 +27,7 @@ This setup supports central control of all parameters, but allows for local over
 
 Initiating the heartbeat mechanism (MiscComponent1) is fairly trivial:
 
+```cpp
 	GravityNode gn;
 	//Initialize gravity, giving this node a componentID.  
 	gn.init("MiscGravityComponentID1");
@@ -35,10 +37,11 @@ Initiating the heartbeat mechanism (MiscComponent1) is fairly trivial:
 	
 	//Start a heartbeat that other components can listen to, telling them we're alive.  
 	gn.startHeartbeat(interval);
-
+```
 
 After initializing the GravityNode and determining the frequency that heartbeats should be sent, we just tell the GravityNode to start the heartbeats.  Now anyone can listen for these as long as they know the ID of this component ("MiscGravityComponentID1" which is set in the call to init).  First we need to define the GravityHeartbeatListener class:
 
+```cpp
 	class MiscHBListener : public GravityHeartbeatListener
 	{
 	public:
@@ -55,11 +58,12 @@ After initializing the GravityNode and determining the frequency that heartbeats
 	{
 		Log::warning("Received Heartbeat.");
 	}
-	
+```
 
 
 Then we can register our listener:
 
+```cpp
 	//Get a parameter from either the gravity.ini config file, the MiscGravityComponentID.ini config file, or the config service.  
 	int interval = gn.getIntParam("HeartbeatInterval", //Param Name
 					500000); //Default value.  
@@ -70,7 +74,7 @@ Then we can register our listener:
 	
 	if(listen_for_heartbeat)
 		gn.registerHeartbeatListener("MiscGravityComponentID1", interval, hbl);
-
+```
 
 We just need to know the name of the component we want to monitor ("MiscGravityComponentID1") and the expected interval of the heartbeats.  If we stop receiving the heartbeats, then our GravityHeartbeatListener::!MissedHeartbeat will be called. When a heartbeat is received, then our GravityHeartbeatListener::!ReceivedHeartbeat will be called.
 
@@ -82,6 +86,7 @@ Using IPC in Gravity is almost identical to using the normal TCP mechanism.  The
 
 We register and publish the data in MiscComponent1:
 
+```cpp
 	#ifndef WIN32
 		//Register a data product that is very fast only for components on this same machine.  
 		gn.registerDataProduct("IPCDataProduct", GravityTransportTypes::IPC);
@@ -102,12 +107,13 @@ We register and publish the data in MiscComponent1:
 	#endif
 			gravity::sleep(1000);
 		}
-
+```
 
 The only difference here is the "icp" string we pass to registerDataProduct - the code looks exactly the same as it did in earlier examples.  
 
 Subscribing to data also looks pretty much the same.  First we define a listener:
 
+```cpp
 	//Declare a class for receiving Published messages.  
 	class MiscGravitySubscriber : public GravitySubscriber
 	{
@@ -132,16 +138,18 @@ Subscribing to data also looks pretty much the same.  First we define a listener
 			delete message;
 		}
 	}
-
+```
 
 There are no differences here at all.  And subscribing to the data:
 
+```cpp
 		// IPC isn't supported in Windows.
 	#ifndef WIN32
 		//Subscribe to the IPC data product.  
 		MiscGravitySubscriber ipcSubscriber;
 		gn.subscribe("IPCDataProduct", ipcSubscriber);
 	#endif
+```
 
 also looks identical to what we have in the tcp case.
 

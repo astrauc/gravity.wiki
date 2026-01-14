@@ -6,8 +6,8 @@ This page discusses getting started with the Gravity software by using the examp
 ## Building and running the examples ##
 
 Each of the examples can be built and run (not currently supported in Windows).  Here's a quick rundown of how to do that (again, this assumes you've gone through the steps in [[GravitySetup]]):
-* open a terminal and cd to "<gravity root>/tests/examples/1 - BasicDataProduct"
-* run the command "./run.sh"
+* open a terminal and cd to `<gravity root>/tests/examples/1 - BasicDataProduct`
+* run the command `./run.sh`
 * hit ctrl-c to kill the run
 
 ## The Examples ##

@@ -6,6 +6,7 @@ This example is a reimplementation of example 2 in Java.
 
 The Java publisher looks very similar to the C++ version:  
 
+```java
 		GravityNode gn = new GravityNode();
 		//Initialize gravity, giving this node a componentID.
 		gn.init("JavaProtobufDataProductPublisher");
@@ -45,7 +46,7 @@ The Java publisher looks very similar to the C++ version:
 			//Sleep for 1 second.
 			Thread.sleep(1000); 
 		}		
-
+```
 
 The only real difference is the way protobufs are managed in Java.  You'll need to create a Builder object rather than a protobuf instance.  Here, we don't use an actual protobuf object at all - we just use a protobuf Builder class (a class generated specifically for building BasicCounterDataProductPB objects).  We use the Builder object the same way we used the protobuf object in C++.  
 
@@ -53,6 +54,7 @@ The only real difference is the way protobufs are managed in Java.  You'll need 
 
 As in the C++ version, we first need to define a subscription handler class:
 
+```java
 	class SimpleGravityCounterSubscriber implements GravitySubscriber
 	{
 		@Override
@@ -69,7 +71,7 @@ As in the C++ version, we first need to define a subscription handler class:
 			}
 		}
 	}
-
+```
 
 Again it's pretty similar to the C++ version, but there are a couple of differences to note in addition to the protobuf usage we mentioned above.  One is that GravitySubscriber is an interface, not an actual class, so you can implement it rather than extend it.  Since Java only supports single inheritance, this frees you up to extend anything else you'd like.  The other difference is the way logs are written.  Gravity doesn't currently support variable length argument lists in the Java API, so you'll need to build the String yourself, and then pass that to the logger.
 

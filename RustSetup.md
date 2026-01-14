@@ -9,6 +9,7 @@ but not version 4.xx or later since Gravity does not support this.
 
 You also must have bison, flex, and a C++ compiler (i.e. g++).
 
+You can follow the first step of the Linux cmake instructions to do this, although you only need the bison and flex from the list.
 
 > # Linux cmake instructions #
 
